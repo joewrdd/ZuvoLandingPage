@@ -1,0 +1,160 @@
+name: zuvo_landingpage
+description: "OtelierAI Landing Page"
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Core UI Packages
+  cupertino_icons: ^1.0.8
+  shimmer: ^3.0.0
+  lottie: ^3.3.1
+  flutter_svg: ^2.2.0
+  cached_network_image: ^3.4.1
+  image: ^4.2.0
+  image_picker: ^1.1.2
+  flutter_native_splash: ^2.4.6
+  smooth_page_indicator: ^1.2.0+3
+  carousel_slider: ^5.0.0
+  readmore: ^3.0.0
+  flutter_rating_bar: ^4.0.1
+
+  # Icons & UI Elements
+  iconsax: ^0.0.8
+  hugeicons: ^0.0.11
+  flutter_lucide: ^1.6.2
+  flutter_vector_icons: ^2.0.0
+  rive_animated_icon: ^2.0.5
+  shadcn_ui: ^0.28.0
+
+  # Navigation & Layout
+  flutter_advanced_drawer: ^1.5.0
+  flutter_slidable: ^4.0.0
+
+  # State Management
+  get: ^4.7.2
+  get_storage: ^2.1.1
+
+  # Utility Packages
+  intl: ^0.20.2
+  url_launcher: ^6.3.1
+  connectivity_plus: ^6.1.4
+  flutter_dotenv: ^5.2.1
+  logger: ^2.5.0
+  clipboard: ^0.1.3
+  flutter_dropzone: ^4.2.1
+  flutter_typeahead: ^5.2.0
+  multi_select_flutter: ^4.1.3
+  flutter_secure_storage: ^9.2.4
+  path_provider: ^2.1.4
+
+  # Notifications & Feedback
+  fluttertoast: ^8.2.12
+  micro_loaders: ^0.0.5
+
+  # Chat & Social Features
+  flutter_chat_reactions: ^0.2.6
+  giphy_get: ^3.6.1
+
+  # Data & Storage
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+
+  # Networking & HTTP
+  http: ^1.4.0
+  dio: ^5.8.0+1
+
+  # Web Specific
+  web: ^1.1.1
+  html: ^0.15.6
+  fl_chart: ^1.0.0
+  data_table_2: ^2.6.0
+  universal_html: ^2.2.4
+
+  # Firebase
+  firebase_core: ^3.12.0
+  firebase_auth: ^5.5.0
+  cloud_firestore: ^5.6.4
+  firebase_storage: ^12.4.6
+
+  # Google Services
+  google_sign_in: ^6.2.2
+  google_fonts: ^6.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+
+  #--------------- LOCAL ASSETS ------------------#
+  assets:
+    - assets/logo/
+    - assets/images/content/
+    - assets/images/animations/
+    - assets/images/companies/
+    - assets/icons/
+
+  #--------------- LOCAL FONTS ------------------#
+  fonts:
+    - family: Urbanist
+      fonts:
+        - asset: assets/fonts/urbanist/Urbanist-Light.ttf
+          weight: 300
+        - asset: assets/fonts/urbanist/Urbanist-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/urbanist/Urbanist-Italic.ttf
+          style: italic
+        - asset: assets/fonts/urbanist/Urbanist-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/urbanist/Urbanist-MediumItalic.ttf
+          weight: 500
+          style: italic
+        - asset: assets/fonts/urbanist/Urbanist-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/urbanist/Urbanist-Bold.ttf
+          weight: 800
+
+    - family: SFProDisplay
+      fonts:
+        - asset: assets/fonts/SF/SFPRODISPLAYREGULAR.otf
+          weight: 400
+        - asset: assets/fonts/SF/SFPRODISPLAYMEDIUM.otf
+          weight: 500
+        - asset: assets/fonts/SF/SFPRODISPLAYBOLD.otf
+          weight: 700
+        - asset: assets/fonts/SF/SFPRODISPLAYLIGHTITALIC.otf
+          weight: 300
+          style: italic
+        - asset: assets/fonts/SF/SFPRODISPLAYSEMIBOLDITALIC.otf
+          weight: 600
+          style: italic
+        - asset: assets/fonts/SF/SFPRODISPLAYBLACKITALIC.otf
+          weight: 900
+          style: italic
+        - asset: assets/fonts/SF/SFPRODISPLAYHEAVYITALIC.otf
+          weight: 800
+          style: italic
+        - asset: assets/fonts/SF/SFPRODISPLAYTHINITALIC.otf
+          weight: 100
+          style: italic
+        - asset: assets/fonts/SF/SFPRODISPLAYULTRALIGHTITALIC.otf
+          weight: 200
+          style: italic
+# 100 (Thin Italic)
+# 200 (Ultralight Italic)
+# 300 (Light Italic)
+# 400 (Regular)
+# 500 (Medium)
+# 600 (Semibold Italic)
+# 700 (Bold)
+# 800 (Heavy Italic)
+# 900 (Black Italic)
