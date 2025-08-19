@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:visibility_detector/visibility_detector.dart';
+import 'package:zuvo_landingpage/ui/main/controllers/home_controller.dart';
+import 'package:zuvo_landingpage/ui/main/screens/home/widgets/growth_numbers.dart';
 import 'package:zuvo_landingpage/utils/constants/colors.dart';
 import 'package:zuvo_landingpage/utils/constants/images.dart';
 import 'package:zuvo_landingpage/utils/constants/sizes.dart';
@@ -231,6 +235,140 @@ class HomeTabletScreen extends StatelessWidget {
                     ),
                   ),
                 ],
+              ),
+            ),
+            const SizedBox(height: 100),
+            VisibilityDetector(
+              key: const Key('numbers-section-tablet'),
+              onVisibilityChanged: (VisibilityInfo info) {
+                if (info.visibleFraction > 0.3) {
+                  final controller = Get.find<HomeController>();
+                  controller.triggerNumbersAnimation();
+                }
+              },
+              child: Container(
+                width: double.infinity,
+                color: ConstantColors.dark,
+                child: Padding(
+                  padding: const EdgeInsets.only(
+                      left: ConstantSizes.xl, 
+                      right: ConstantSizes.xl, 
+                      top: ConstantSizes.xl, 
+                      bottom: ConstantSizes.xl),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      const Text(
+                        'Zuvo by the numbers',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 42,
+                          fontWeight: FontWeight.w800,
+                          color: ConstantColors.white,
+                        ),
+                      ),
+                      const SizedBox(height: ConstantSizes.md),
+                      const Padding(
+                        padding: EdgeInsets.symmetric(horizontal: ConstantSizes.xl),
+                        child: Text(
+                          'Zuvo is a growing family of millions of diverse people sharing the things they care about most,\nnot alone cause there\'s Zuv!',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w300,
+                            height: 1.2,
+                            letterSpacing: -0.5,
+                            color: ConstantColors.white,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: ConstantSizes.lg),
+                      const Text(
+                        'As of Sep 30, 2025',
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w200,
+                          height: 0.95,
+                          letterSpacing: -0.5,
+                          color: ConstantColors.white,
+                        ),
+                      ),
+                      const SizedBox(height: ConstantSizes.xl),
+                      Column(
+                        children: [
+                          Row(
+                            children: [
+                              const Expanded(
+                                child: GrowthNumbersWidget(
+                                  growthNumberTxt: '30M+',
+                                  subTxt: 'Active Users',
+                                ),
+                              ),
+                              const SizedBox(width: ConstantSizes.md),
+                              const Expanded(
+                                child: GrowthNumbersWidget(
+                                  growthNumberTxt: '220M+',
+                                  subTxt: 'Weekly Active Uniques',
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: ConstantSizes.md),
+                          Row(
+                            children: [
+                              const Expanded(
+                                child: GrowthNumbersWidget(
+                                  growthNumberTxt: '500K+',
+                                  subTxt: 'Daily Zuv Chats',
+                                ),
+                              ),
+                              const SizedBox(width: ConstantSizes.md),
+                              const Expanded(
+                                child: GrowthNumbersWidget(
+                                  growthNumberTxt: '11B+',
+                                  subTxt: 'Posts & Comments',
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: ConstantSizes.xl),
+                      Center(
+                        child: MouseRegion(
+                          cursor: SystemMouseCursors.click,
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 200),
+                            width: 200,
+                            height: 50,
+                            decoration: BoxDecoration(
+                              color: ConstantColors.primary,
+                              borderRadius: BorderRadius.circular(25),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: ConstantColors.primary
+                                      .withValues(alpha: 0.3),
+                                  blurRadius: 8,
+                                  offset: const Offset(0, 4),
+                                ),
+                              ],
+                            ),
+                            child: const Center(
+                              child: Text(
+                                "Visit Zuvo",
+                                style: TextStyle(
+                                  color: ConstantColors.white,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ),
             const SizedBox(height: 100),

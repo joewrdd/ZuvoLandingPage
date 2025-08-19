@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:visibility_detector/visibility_detector.dart';
+import 'package:zuvo_landingpage/ui/main/controllers/home_controller.dart';
 import 'package:zuvo_landingpage/ui/main/screens/home/widgets/growth_numbers.dart';
 import 'package:zuvo_landingpage/utils/constants/colors.dart';
 import 'package:zuvo_landingpage/utils/constants/images.dart';
@@ -237,113 +240,122 @@ class HomeDesktopScreen extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 175),
-            Container(
-              width: double.infinity,
-              height: 650,
-              color: ConstantColors.dark,
-              child: Padding(
-                padding: const EdgeInsets.only(
-                    left: 250, right: 250, top: 80, bottom: 80),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'Zuvo by the numbers',
-                      style: TextStyle(
-                        fontSize: 48,
-                        fontWeight: FontWeight.w800,
-                        color: ConstantColors.white,
+            const SizedBox(height: 140),
+            VisibilityDetector(
+              key: const Key('numbers-section'),
+              onVisibilityChanged: (VisibilityInfo info) {
+                if (info.visibleFraction > 0.3) {
+                  final controller = Get.find<HomeController>();
+                  controller.triggerNumbersAnimation();
+                }
+              },
+              child: Container(
+                width: double.infinity,
+                height: 650,
+                color: ConstantColors.dark,
+                child: Padding(
+                  padding: const EdgeInsets.only(
+                      left: 250, right: 250, top: 80, bottom: 80),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'Zuvo by the numbers',
+                        style: TextStyle(
+                          fontSize: 48,
+                          fontWeight: FontWeight.w800,
+                          color: ConstantColors.white,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: ConstantSizes.md),
-                    const Text(
-                      'Zuvo is a growing family of millions of diverse people sharing the things they care about most,\nnot alone cause there\'s Zuv!',
-                      style: TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.w300,
-                        height: 0.95,
-                        letterSpacing: -0.5,
-                        color: ConstantColors.white,
+                      const SizedBox(height: ConstantSizes.md),
+                      const Text(
+                        'Zuvo is a growing family of millions of diverse people sharing the things they care about most,\nnot alone cause there\'s Zuv!',
+                        style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w300,
+                          height: 0.95,
+                          letterSpacing: -0.5,
+                          color: ConstantColors.white,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: ConstantSizes.lg),
-                    const Text(
-                      'As of Sep 30, 2025',
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w200,
-                        height: 0.95,
-                        letterSpacing: -0.5,
-                        color: ConstantColors.white,
+                      const SizedBox(height: ConstantSizes.lg),
+                      const Text(
+                        'As of Sep 30, 2025',
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w200,
+                          height: 0.95,
+                          letterSpacing: -0.5,
+                          color: ConstantColors.white,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: ConstantSizes.xl),
-                    const Row(
-                      children: [
-                        Expanded(
-                          child: GrowthNumbersWidget(
-                            growthNumberTxt: '30M+',
-                            subTxt: 'Active Users',
+                      const SizedBox(height: ConstantSizes.xl),
+                      const Row(
+                        children: [
+                          Expanded(
+                            child: GrowthNumbersWidget(
+                              growthNumberTxt: '30M+',
+                              subTxt: 'Active Users',
+                            ),
                           ),
-                        ),
-                        SizedBox(width: ConstantSizes.md),
-                        Expanded(
-                          child: GrowthNumbersWidget(
-                            growthNumberTxt: '220M+',
-                            subTxt: 'Weekly Active Uniques',
+                          SizedBox(width: ConstantSizes.md),
+                          Expanded(
+                            child: GrowthNumbersWidget(
+                              growthNumberTxt: '220M+',
+                              subTxt: 'Weekly Active Uniques',
+                            ),
                           ),
-                        ),
-                        SizedBox(width: ConstantSizes.md),
-                        Expanded(
-                          child: GrowthNumbersWidget(
-                            growthNumberTxt: '500K+',
-                            subTxt: 'Daily Zuv Chats',
+                          SizedBox(width: ConstantSizes.md),
+                          Expanded(
+                            child: GrowthNumbersWidget(
+                              growthNumberTxt: '500K+',
+                              subTxt: 'Daily Zuv Chats',
+                            ),
                           ),
-                        ),
-                        SizedBox(width: ConstantSizes.md),
-                        Expanded(
-                          child: GrowthNumbersWidget(
-                            growthNumberTxt: '11B+',
-                            subTxt: 'Posts & Comments',
+                          SizedBox(width: ConstantSizes.md),
+                          Expanded(
+                            child: GrowthNumbersWidget(
+                              growthNumberTxt: '11B+',
+                              subTxt: 'Posts & Comments',
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 90),
-                    Center(
-                      child: MouseRegion(
-                        cursor: SystemMouseCursors.click,
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 200),
-                          width: 200,
-                          height: 50,
-                          decoration: BoxDecoration(
-                            color: ConstantColors.primary,
-                            borderRadius: BorderRadius.circular(25),
-                            boxShadow: [
-                              BoxShadow(
-                                color: ConstantColors.primary
-                                    .withValues(alpha: 0.3),
-                                blurRadius: 8,
-                                offset: const Offset(0, 4),
-                              ),
-                            ],
-                          ),
-                          child: const Center(
-                            child: Text(
-                              "Visit Zuvo",
-                              style: TextStyle(
-                                color: ConstantColors.white,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w800,
+                        ],
+                      ),
+                      const SizedBox(height: 90),
+                      Center(
+                        child: MouseRegion(
+                          cursor: SystemMouseCursors.click,
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 200),
+                            width: 200,
+                            height: 50,
+                            decoration: BoxDecoration(
+                              color: ConstantColors.primary,
+                              borderRadius: BorderRadius.circular(25),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: ConstantColors.primary
+                                      .withValues(alpha: 0.3),
+                                  blurRadius: 8,
+                                  offset: const Offset(0, 4),
+                                ),
+                              ],
+                            ),
+                            child: const Center(
+                              child: Text(
+                                "Visit Zuvo",
+                                style: TextStyle(
+                                  color: ConstantColors.white,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w800,
+                                ),
                               ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
