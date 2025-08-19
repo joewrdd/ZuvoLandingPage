@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_lucide/flutter_lucide.dart';
+import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
+import 'package:iconsax/iconsax.dart';
 import 'package:visibility_detector/visibility_detector.dart';
+import 'package:zuvo_landingpage/common/widgets/buttons/tappable_button.dart';
 import 'package:zuvo_landingpage/ui/main/controllers/home_controller.dart';
 import 'package:zuvo_landingpage/ui/main/screens/home/widgets/growth_numbers.dart';
 import 'package:zuvo_landingpage/utils/constants/colors.dart';
@@ -367,6 +371,244 @@ class HomeTabletScreen extends StatelessWidget {
                     ),
                   ],
                 ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 75),
+          GetBuilder<HomeController>(
+            builder: (controller) => Padding(
+              padding: const EdgeInsets.symmetric(horizontal: ConstantSizes.xl),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        "What Zuvo app users say",
+                        style: TextStyle(
+                          fontSize: 42,
+                          fontWeight: FontWeight.w800,
+                          color: ConstantColors.dark,
+                        ),
+                      ),
+                      Obx(() => Row(
+                            children: [
+                              TappableIconButton(
+                                size: 30,
+                                onTap: () {
+                                  if (controller.canGoPrevious) {
+                                    controller.previousTestimonials();
+                                  }
+                                },
+                                icon: LucideIcons.circle_arrow_left,
+                                iconColor: controller.canGoPrevious
+                                    ? ConstantColors.primary
+                                    : ConstantColors.darkerGrey
+                                        .withValues(alpha: 0.5),
+                              ),
+                              const SizedBox(width: ConstantSizes.sm),
+                              Text(
+                                '${controller.currentTestimonialPage.value + 1}/${controller.totalPages}',
+                                style: const TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w300,
+                                  color: ConstantColors.darkerGrey,
+                                ),
+                              ),
+                              const SizedBox(width: ConstantSizes.sm),
+                              TappableIconButton(
+                                size: 30,
+                                onTap: () {
+                                  if (controller.canGoNext) {
+                                    controller.nextTestimonials();
+                                  }
+                                },
+                                icon: LucideIcons.circle_arrow_right,
+                                iconColor: controller.canGoNext
+                                    ? ConstantColors.primary
+                                    : ConstantColors.darkerGrey
+                                        .withValues(alpha: 0.5),
+                              ),
+                            ],
+                          )),
+                    ],
+                  ),
+                  const SizedBox(height: 40),
+                  Obx(() => AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 300),
+                        switchInCurve: Curves.easeInOut,
+                        switchOutCurve: Curves.easeInOut,
+                        transitionBuilder:
+                            (Widget child, Animation<double> animation) {
+                          return SlideTransition(
+                            position: Tween<Offset>(
+                              begin: const Offset(0.3, 0),
+                              end: Offset.zero,
+                            ).animate(animation),
+                            child: FadeTransition(
+                              opacity: animation,
+                              child: child,
+                            ),
+                          );
+                        },
+                        child: Container(
+                          key:
+                              ValueKey(controller.currentTestimonialPage.value),
+                          child: Column(
+                            children: [
+                              Row(
+                                children: controller.currentTestimonials
+                                    .take(2)
+                                    .map((testimonial) {
+                                  return Expanded(
+                                    child: Container(
+                                      margin: const EdgeInsets.only(
+                                          right: ConstantSizes.lg),
+                                      padding: const EdgeInsets.all(
+                                          ConstantSizes.lg),
+                                      decoration: BoxDecoration(
+                                        color: Colors.grey.shade50,
+                                        borderRadius: BorderRadius.circular(16),
+                                        border: Border.all(
+                                          color: Colors.grey.shade200,
+                                          width: 1,
+                                        ),
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          RatingBar(
+                                            itemSize: 22,
+                                            minRating: testimonial.rating,
+                                            maxRating: 5,
+                                            allowHalfRating: false,
+                                            ignoreGestures: true,
+                                            initialRating: testimonial.rating,
+                                            itemCount: 5,
+                                            ratingWidget: RatingWidget(
+                                              full: const Icon(
+                                                Iconsax.star1,
+                                                color: ConstantColors.warning,
+                                              ),
+                                              half: const Icon(
+                                                Iconsax.star1,
+                                                color: Colors.transparent,
+                                              ),
+                                              empty: const Icon(
+                                                Iconsax.star1,
+                                                color: Colors.transparent,
+                                              ),
+                                            ),
+                                            onRatingUpdate: (rating) {},
+                                          ),
+                                          const SizedBox(
+                                              height: ConstantSizes.md),
+                                          Text(
+                                            '"${testimonial.comment}"',
+                                            style: const TextStyle(
+                                              fontSize: 17,
+                                              fontWeight: FontWeight.w300,
+                                              color: ConstantColors.dark,
+                                              height: 1.4,
+                                            ),
+                                          ),
+                                          const SizedBox(
+                                              height: ConstantSizes.md),
+                                          Text(
+                                            testimonial.name,
+                                            style: const TextStyle(
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.w900,
+                                              color: ConstantColors.darkBlack,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  );
+                                }).toList(),
+                              ),
+                              if (controller.currentTestimonials.length >
+                                  2) ...[
+                                const SizedBox(height: ConstantSizes.lg),
+                                Center(
+                                  child: Container(
+                                    width: MediaQuery.of(context).size.width *
+                                        0.45,
+                                    padding:
+                                        const EdgeInsets.all(ConstantSizes.lg),
+                                    decoration: BoxDecoration(
+                                      color: Colors.grey.shade50,
+                                      borderRadius: BorderRadius.circular(16),
+                                      border: Border.all(
+                                        color: Colors.grey.shade200,
+                                        width: 1,
+                                      ),
+                                    ),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        RatingBar(
+                                          itemSize: 22,
+                                          minRating: controller
+                                              .currentTestimonials[2].rating,
+                                          maxRating: 5,
+                                          allowHalfRating: false,
+                                          ignoreGestures: true,
+                                          initialRating: controller
+                                              .currentTestimonials[2].rating,
+                                          itemCount: 5,
+                                          ratingWidget: RatingWidget(
+                                            full: const Icon(
+                                              Iconsax.star1,
+                                              color: ConstantColors.warning,
+                                            ),
+                                            half: const Icon(
+                                              Iconsax.star1,
+                                              color: Colors.transparent,
+                                            ),
+                                            empty: const Icon(
+                                              Iconsax.star1,
+                                              color: Colors.transparent,
+                                            ),
+                                          ),
+                                          onRatingUpdate: (rating) {},
+                                        ),
+                                        const SizedBox(
+                                            height: ConstantSizes.md),
+                                        Text(
+                                          '"${controller.currentTestimonials[2].comment}"',
+                                          style: const TextStyle(
+                                            fontSize: 17,
+                                            fontWeight: FontWeight.w300,
+                                            color: ConstantColors.dark,
+                                            height: 1.4,
+                                          ),
+                                        ),
+                                        const SizedBox(
+                                            height: ConstantSizes.md),
+                                        Text(
+                                          controller
+                                              .currentTestimonials[2].name,
+                                          style: const TextStyle(
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w900,
+                                            color: ConstantColors.darkBlack,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                      )),
+                ],
               ),
             ),
           ),
