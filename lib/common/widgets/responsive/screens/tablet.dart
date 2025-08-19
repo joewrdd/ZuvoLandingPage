@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:zuvo_landingpage/ui/navigation/nav.dart';
+import 'package:zuvo_landingpage/ui/navigation/footer.dart';
 
 /// Tablet Layout with Top Navigation Bar
 /// Template layout that can be customized per app
@@ -21,9 +22,16 @@ class TabletLayout extends StatelessWidget {
           // Top Navigation Bar
           topNavBar ?? const TopNavigationBar(),
 
-          // Main Content Area
+          // Main Content Area with Footer
           Expanded(
-            child: body ?? const SizedBox(),
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  body ?? const SizedBox(),
+                  const Footer(),
+                ],
+              ),
+            ),
           ),
         ],
       ),

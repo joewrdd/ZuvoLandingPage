@@ -24,7 +24,7 @@ class ConstantImages {
 
   // -- Lottie Animations
   static const String postGif = "assets/images/animations/postGif.gif";
-  static const String commentGif = "assets/images/animations/commentGif.gif";
+  static const String commentsGif = "assets/images/animations/commentsGif.gif";
 
   // -- OnBoarding Texts
 
