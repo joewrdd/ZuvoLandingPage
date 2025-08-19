@@ -12,6 +12,7 @@ class ConstantImages {
   // -- 3D Zuvos
   static const String zuvoHello = "assets/images/content/zuv3d.png";
   static const String zuvoWork = "assets/images/content/zuvData.jpg";
+  static const String zuvChat = "assets/images/content/zuvs.png";
 
   // -- Social Logos
 
@@ -22,6 +23,8 @@ class ConstantImages {
   // -- Animations
 
   // -- Lottie Animations
+  static const String postGif = "assets/images/animations/postGif.gif";
+  static const String commentGif = "assets/images/animations/commentGif.gif";
 
   // -- OnBoarding Texts
 
