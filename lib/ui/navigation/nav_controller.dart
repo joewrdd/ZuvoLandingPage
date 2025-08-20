@@ -1,6 +1,5 @@
 import 'package:get/get.dart';
 import '../../routes/routes.dart';
-import '../../utils/device/device_utility.dart';
 
 class NavBarController extends GetxController {
   static NavBarController get instance => Get.find();
@@ -53,17 +52,12 @@ class NavBarController extends GetxController {
   void navigateToRoute(String routeName) {
     if (CustomRoutes.navMenuItems.contains(routeName)) {
       setSelectedRoute(routeName);
-      Get.offAllNamed(routeName);
     }
   }
 
   void menuItemOnTap(String routeName) {
     if (!isRouteSelected(routeName)) {
       setSelectedRoute(routeName);
-
-      if (CustomDeviceUtils.isMobileScreen(Get.context!)) {
-        Get.back();
-      }
     }
   }
 

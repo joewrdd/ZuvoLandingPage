@@ -163,7 +163,10 @@ class TopNavigationBar extends StatelessWidget {
         );
 
     return GestureDetector(
-      onTap: logoOnTap ?? () => Get.offAllNamed(CustomRoutes.home),
+      onTap: logoOnTap ?? () {
+        final controller = Get.find<NavBarController>();
+        controller.setSelectedRoute(CustomRoutes.home);
+      },
       child: logoWidget,
     );
   }

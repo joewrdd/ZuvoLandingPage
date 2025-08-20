@@ -34,3 +34,6 @@ Now with the MainShell approach:
 
 The responsive and layout directories provide a clean separation of concerns for building responsive,
 template-based UIs across your app.
+
+flutter build web --release --no-tree-shake-icons
+vercel --prod
