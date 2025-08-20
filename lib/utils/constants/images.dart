@@ -4,6 +4,7 @@ class ConstantImages {
   // -- App Logos
   static const String appLogoName = "assets/logo/zuvoName.png";
   static const String appLogoIcon = "assets/logo/msgIcon.png";
+  static const String pureZuvo = "assets/logo/pureLogo.png";
 
   // -- Default Images
   static const String user = "assets/images/content/userDemo.png";
