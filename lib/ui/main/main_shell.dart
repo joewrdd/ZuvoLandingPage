@@ -15,8 +15,28 @@ import 'package:zuvo_landingpage/ui/navigation/footer.dart';
 import 'package:zuvo_landingpage/ui/navigation/nav_controller.dart';
 import 'package:zuvo_landingpage/routes/routes.dart';
 
-class MainShell extends StatelessWidget {
+class MainShell extends StatefulWidget {
   const MainShell({super.key});
+
+  @override
+  State<MainShell> createState() => _MainShellState();
+}
+
+class _MainShellState extends State<MainShell> {
+  late ScrollController _scrollController;
+  String? _lastRoute;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController = ScrollController();
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -26,6 +46,7 @@ class MainShell extends StatelessWidget {
           const TopNavigationBar(),
           Expanded(
             child: SingleChildScrollView(
+              controller: _scrollController,
               child: Column(
                 children: [
                   _buildShellContent(),
@@ -43,6 +64,15 @@ class MainShell extends StatelessWidget {
     final controller = Get.find<NavBarController>();
 
     return Obx(() {
+      if (_lastRoute != null && _lastRoute != controller.selectedRoute.value) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (_scrollController.hasClients) {
+            _scrollController.jumpTo(0);
+          }
+        });
+      }
+      _lastRoute = controller.selectedRoute.value;
+
       switch (controller.selectedRoute.value) {
         case CustomRoutes.values:
           return const ResponsiveDesign(
