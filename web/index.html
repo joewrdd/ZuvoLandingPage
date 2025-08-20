@@ -14,7 +14,7 @@
     This is a placeholder for base href that will be replaced by the value of
     the `--base-href` argument provided to `flutter build`.
   -->
-    <base href="$FLUTTER_BASE_HREF" />
+    <base href="/" />
 
     <meta charset="UTF-8" />
     <meta content="IE=Edge" http-equiv="X-UA-Compatible" />
@@ -48,12 +48,398 @@
 
     <script>
       // The value below is injected by flutter build, do not touch.
-      const serviceWorkerVersion = "{{flutter_service_worker_version}}";
+      const serviceWorkerVersion = "4270002446";
     </script>
     <!-- This script adds the flutter initialization JS code -->
     <script src="flutter.js" defer></script>
   </head>
   <body>
+    <div id="zuvo-loader">
+      <div class="loader-bg"></div>
+      <div class="loader-content">
+        <div class="logo-container">
+          <div class="logo-glow"></div>
+          <div class="logo"></div>
+          <div class="logo-rings">
+            <div class="ring ring-1"></div>
+            <div class="ring ring-2"></div>
+            <div class="ring ring-3"></div>
+          </div>
+        </div>
+
+        <div class="loading-text">
+          <span class="letter">Z</span>
+          <span class="letter">u</span>
+          <span class="letter">v</span>
+          <span class="letter">o</span>
+        </div>
+
+        <div class="progress-container">
+          <div class="progress-track"></div>
+          <div class="progress-fill"></div>
+          <div class="progress-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+          </div>
+        </div>
+
+        <div class="status-text"></div>
+      </div>
+    </div>
+
+    <style>
+      #zuvo-loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 9999;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+      }
+
+      .loader-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          135deg,
+          #ffffff 0%,
+          #ffffff 50%,
+          #ffffff 100%
+        );
+        animation: bg-shift 8s ease-in-out infinite;
+      }
+
+      .loader-content {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        z-index: 2;
+      }
+
+      .logo-container {
+        position: relative;
+        width: 120px;
+        height: 120px;
+        margin-bottom: 40px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .logo-glow {
+        position: absolute;
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(137, 199, 235, 0.3) 0%,
+          transparent 70%
+        );
+        animation: glow-pulse 3s ease-in-out infinite;
+      }
+
+      .logo {
+        width: 80px;
+        height: 80px;
+        background-image: url("assets/logo/pureLogo.png");
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        position: relative;
+        z-index: 3;
+        animation: logo-float 4s ease-in-out infinite;
+        filter: drop-shadow(0 0 20px rgba(137, 199, 235, 0.5));
+      }
+
+      .logo-rings {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+      }
+
+      .ring {
+        position: absolute;
+        border: 2px solid rgba(137, 199, 235, 0.3);
+        border-radius: 50%;
+        animation: ring-rotate 6s linear infinite;
+      }
+
+      .ring-1 {
+        width: 100px;
+        height: 100px;
+        top: 10px;
+        left: 10px;
+        border-top-color: #89c7eb;
+        animation-delay: 0s;
+      }
+
+      .ring-2 {
+        width: 110px;
+        height: 110px;
+        top: 5px;
+        left: 5px;
+        border-right-color: #89c7eb;
+        animation-delay: -2s;
+        animation-direction: reverse;
+      }
+
+      .ring-3 {
+        width: 120px;
+        height: 120px;
+        top: 0;
+        left: 0;
+        border-bottom-color: #89c7eb;
+        animation-delay: -4s;
+      }
+
+      .loading-text {
+        display: flex;
+        margin-bottom: 32px;
+        font-size: 32px;
+        font-weight: 700;
+        letter-spacing: 4px;
+        color: #101215;
+      }
+
+      .letter {
+        color: #89c7eb;
+        animation: letter-wave 2s ease-in-out infinite;
+        text-shadow: 0 0 20px rgba(137, 199, 235, 0.5);
+      }
+
+      .letter:nth-child(1) {
+        animation-delay: 0s;
+      }
+      .letter:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .letter:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+      .letter:nth-child(4) {
+        animation-delay: 0.6s;
+      }
+
+      .progress-container {
+        position: relative;
+        width: 200px;
+        height: 6px;
+        margin-bottom: 24px;
+      }
+
+      .progress-track {
+        width: 100%;
+        height: 100%;
+        background: rgba(137, 199, 235, 0.1);
+        border-radius: 3px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          rgba(137, 199, 235, 0.8),
+          #89c7eb,
+          rgba(137, 199, 235, 0.8)
+        );
+        border-radius: 3px;
+        width: 0%;
+        animation: progress-fill 3s ease-out infinite;
+        box-shadow: 0 0 15px rgba(137, 199, 235, 0.6);
+      }
+
+      .progress-particles {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      .particle {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        background: #89c7eb;
+        border-radius: 50%;
+        opacity: 0;
+        animation: particle-flow 2s ease-in-out infinite;
+        box-shadow: 0 0 6px #89c7eb;
+      }
+
+      .particle:nth-child(1) {
+        animation-delay: 0s;
+        top: 1px;
+      }
+      .particle:nth-child(2) {
+        animation-delay: 0.4s;
+        top: 2px;
+      }
+      .particle:nth-child(3) {
+        animation-delay: 0.8s;
+        top: 0px;
+      }
+      .particle:nth-child(4) {
+        animation-delay: 1.2s;
+        top: 3px;
+      }
+      .particle:nth-child(5) {
+        animation-delay: 1.6s;
+        top: 1px;
+      }
+
+      .status-text {
+        color: #f6f6f6;
+        font-size: 14px;
+        font-weight: 400;
+        opacity: 0.8;
+        animation: status-fade 2s ease-in-out infinite;
+        letter-spacing: 1px;
+      }
+
+      @keyframes bg-shift {
+        0%,
+        100% {
+          filter: hue-rotate(0deg) brightness(1);
+        }
+        50% {
+          filter: hue-rotate(10deg) brightness(1.1);
+        }
+      }
+
+      @keyframes glow-pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.3;
+        }
+        50% {
+          transform: scale(1.2);
+          opacity: 0.6;
+        }
+      }
+
+      @keyframes logo-float {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        25% {
+          transform: translateY(-8px) rotate(2deg);
+        }
+        50% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        75% {
+          transform: translateY(-4px) rotate(-2deg);
+        }
+      }
+
+      @keyframes ring-rotate {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes letter-wave {
+        0%,
+        100% {
+          transform: translateY(0px);
+          opacity: 0.8;
+        }
+        50% {
+          transform: translateY(-10px);
+          opacity: 1;
+        }
+      }
+
+      @keyframes progress-fill {
+        0% {
+          width: 0%;
+        }
+        70% {
+          width: 85%;
+        }
+        100% {
+          width: 100%;
+        }
+      }
+
+      @keyframes particle-flow {
+        0% {
+          left: -10px;
+          opacity: 0;
+          transform: scale(0);
+        }
+        20% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        80% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        100% {
+          left: 210px;
+          opacity: 0;
+          transform: scale(0);
+        }
+      }
+
+      @keyframes status-fade {
+        0%,
+        100% {
+          opacity: 0.6;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .logo-container {
+          width: 100px;
+          height: 100px;
+          margin-bottom: 32px;
+        }
+
+        .logo {
+          width: 60px;
+          height: 60px;
+        }
+
+        .loading-text {
+          font-size: 28px;
+          letter-spacing: 3px;
+          margin-bottom: 28px;
+        }
+
+        .progress-container {
+          width: 150px;
+        }
+      }
+    </style>
+
     <script>
       window.addEventListener("load", function (ev) {
         // Download main.dart.js
@@ -68,6 +454,14 @@
           })
           .then(function (appRunner) {
             return appRunner.runApp();
+          })
+          .then(function () {
+            // Hide the loader when Flutter is ready
+            const loader = document.getElementById("zuvo-loader");
+            if (loader) {
+              loader.style.opacity = "0";
+              setTimeout(() => (loader.style.display = "none"), 300);
+            }
           });
       });
     </script>
