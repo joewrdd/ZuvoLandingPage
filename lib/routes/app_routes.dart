@@ -1,4 +1,6 @@
 import 'package:get/get.dart';
+import 'package:zuvo_landingpage/ui/main/screens/contact/contact.dart';
+import 'package:zuvo_landingpage/ui/main/screens/values/values.dart';
 import 'routes.dart';
 import '../ui/main/screens/home/home.dart';
 import '../ui/auth/screens/login/login.dart';
@@ -16,5 +18,7 @@ class AppRoutes {
     GetPage(
         name: CustomRoutes.forgotPassword,
         page: () => const ForgetPasswordScreen()),
+    GetPage(name: CustomRoutes.values, page: () => const ValuesScreen()),
+    GetPage(name: CustomRoutes.contact, page: () => const ContactScreen()),
   ];
 }

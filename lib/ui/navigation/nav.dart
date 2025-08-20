@@ -28,37 +28,37 @@ class TopNavigationBar extends StatelessWidget {
     this.centerItems = true,
   });
 
-  /// Background color of the navigation bar
+  /// Background Color Of The Navigation Bar
   final Color? backgroundColor;
 
-  /// Height of the navigation bar
+  /// Height Of The Navigation Bar
   final double? height;
 
-  /// Logo widget (can be Text, Image, or any Widget)
+  /// Logo Widget (can be Text, Image, or any Widget)
   final Widget? logo;
 
-  /// Whether to show the logo
+  /// Whether to Show the Logo
   final bool showLogo;
 
-  /// Callback when logo is tapped
+  /// Callback when Logo is Tapped
   final VoidCallback? logoOnTap;
 
-  /// Custom menu items (if null, uses default routes)
+  /// Custom Menu Items (if null, uses Default Routes)
   final List<NavMenuItem>? menuItems;
 
-  /// Custom action widgets (e.g., search, profile, notifications)
+  /// Custom Action Widgets (e.g., search, profile, notifications)
   final List<Widget>? customActions;
 
-  /// Style for regular menu items
+  /// Style for Regular Menu Items
   final TextStyle? menuItemStyle;
 
-  /// Style for active menu item
+  /// Style for Active Menu Item
   final TextStyle? activeMenuItemStyle;
 
-  /// Style for hovered menu item
+  /// Style for Hovered Menu Item
   final TextStyle? hoveredMenuItemStyle;
 
-  /// Whether to center menu items
+  /// Whether to Center Menu Items
   final bool centerItems;
 
   @override
@@ -91,7 +91,7 @@ class TopNavigationBar extends StatelessWidget {
             // Logo Section
             if (showLogo) _buildLogo(),
 
-            // Navigation Menu Items and Custom Actions on the right
+            // Navigation Menu Items && Custom Actions on the Right Side
             Row(
               children: [
                 // Navigation Menu Items
@@ -212,7 +212,7 @@ class TopNavigationBar extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 4),
-                  // Underline - show for active item (black) or hovered item (gray)
+                  // Underline - Show For Active Item (black) || Hovered Item (gray)
                   AnimatedContainer(
                     duration: const Duration(milliseconds: 300),
                     height: isActive || isHovered ? 2 : 0,
@@ -282,12 +282,12 @@ class TopNavigationBar extends StatelessWidget {
         icon: Iconsax.building,
       ),
       NavMenuItem(
-        route: CustomRoutes.dashboard,
+        route: CustomRoutes.values,
         label: 'Values',
         icon: Iconsax.star,
       ),
       NavMenuItem(
-        route: CustomRoutes.settings,
+        route: CustomRoutes.contact,
         label: 'Contact',
         icon: Iconsax.call,
       ),
@@ -337,7 +337,7 @@ class _MobileSideDrawer extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Close button
+            // Close Menu Button
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -359,12 +359,12 @@ class _MobileSideDrawer extends StatelessWidget {
             ),
             const SizedBox(height: ConstantSizes.lg),
 
-            // Menu items
+            // Menu Items
             ...menuItems.map((item) => _buildMobileMenuItem(item, controller)),
 
             const Spacer(),
 
-            // Visit Zuvo button
+            // Visit Zuvo Button
             MouseRegion(
               cursor: SystemMouseCursors.click,
               child: AnimatedContainer(
@@ -414,7 +414,7 @@ class _MobileSideDrawer extends StatelessWidget {
           child: GestureDetector(
             onTap: () {
               controller.menuItemOnTap(item.route);
-              Navigator.of(Get.context!).pop(); // Close drawer
+              Navigator.of(Get.context!).pop(); // Close Drawer
             },
             child: Container(
               padding: const EdgeInsets.symmetric(
@@ -441,7 +441,7 @@ class _MobileSideDrawer extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 4),
-                    // Underline - show for active item (black) or hovered item (gray)
+                    // Underline - Show For Active Item (black) || Hovered Item (gray)
                     AnimatedContainer(
                       duration: const Duration(milliseconds: 300),
                       height: isActive || isHovered ? 2 : 0,

@@ -64,7 +64,6 @@ class NavBarController extends GetxController {
       if (CustomDeviceUtils.isMobileScreen(Get.context!)) {
         Get.back();
       }
-      Get.toNamed(routeName);
     }
   }
 

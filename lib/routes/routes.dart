@@ -10,6 +10,12 @@ class CustomRoutes {
   static const verifyPhone = '/verify-phone';
   static const verifyOTP = '/verify-otp';
   static const verifyEmailOTP = '/verify-email-otp';
+  static const values = '/values';
+  static const contact = '/contact';
 
-  static const List<String> navMenuItems = [home, dashboard, settings];
+  static const List<String> navMenuItems = [
+    home,
+    values,
+    contact,
+  ];
 }
