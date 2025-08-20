@@ -11,8 +11,14 @@ class ConstantImages {
 
   // -- 3D Zuvos
   static const String zuvoHello = "assets/images/content/zuv3d.png";
+  static const String zuvoValues = "assets/images/content/zuvWink.png";
   static const String zuvoWork = "assets/images/content/zuvData.jpg";
   static const String zuvChat = "assets/images/content/zuvs.png";
+  static const String zuvLove = "assets/images/content/zuvLove.png";
+  static const String zuvLoveM = "assets/images/content/zuvLoveM.png";
+  static const String zuvJumping = "assets/images/content/zuvJump.png";
+  static const String zuvAngry = "assets/images/content/zuvAngry.png";
+  static const String zuvShh = "assets/images/content/zuvShh.png";
 
   // -- Social Logos
 
